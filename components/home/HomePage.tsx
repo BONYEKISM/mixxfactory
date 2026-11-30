@@ -73,7 +73,7 @@ export default function HomePage({ data }: HomePageProps) {
               fontWeight: 'bold',
               color: '#2563eb',
               marginBottom: '0.5rem',
-            }}>500+</h3>
+            }}>1000+</h3>
             <p style={{
               fontSize: '1.125rem',
               color: '#6b7280',
