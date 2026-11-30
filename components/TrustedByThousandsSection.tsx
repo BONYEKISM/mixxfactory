@@ -31,7 +31,7 @@ export default function TrustedByThousandsSection() {
             color: '#2563eb',
             marginBottom: '0.5rem',
           }}>
-            500+
+            1000+
           </h3>
           <p style={{ color: '#6b7280' }}>{t.home?.activeProfessionals || 'Active Professionals'}</p>
         </div>
