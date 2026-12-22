@@ -81,6 +81,12 @@ export async function PUT(
       }
     }
 
+    if (Array.isArray(body.gallery)) {
+      body.images = body.gallery;
+    } else if (Array.isArray(body.images)) {
+      body.gallery = body.images;
+    }
+
     const validationResult = updateProfessionalSchema.safeParse(body);
     if (!validationResult.success) {
       return validationErrorResponse(validationResult.error.errors[0].message);

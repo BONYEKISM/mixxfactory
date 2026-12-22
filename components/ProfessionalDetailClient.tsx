@@ -18,7 +18,7 @@ import ReviewsList from './ReviewsList';
 import ReviewForm from './ReviewForm';
 import ImageGallery from './ImageGallery';
 import AvailabilityCalendar from './AvailabilityCalendar';
-import { hasFeatureAccess } from '@/lib/utils/tier-access';
+import { hasFeatureAccess, mergeProfileImages } from '@/lib/utils/tier-access';
 import { AuthModal } from './AuthModal';
 import type { Professional } from '@/types';
 
@@ -55,8 +55,9 @@ export default function ProfessionalDetailClient({ professional }: Props) {
     return imageArray; // Unlimited for pro
   };
 
-  const visibleProfileImages = getVisibleImages(professional.images || []);
-  const hasMoreProfileImages = (professional.images || []).length > visibleProfileImages.length;
+  const profileImages = mergeProfileImages(professional.images, professional.gallery);
+  const visibleProfileImages = getVisibleImages(profileImages);
+  const hasMoreProfileImages = profileImages.length > visibleProfileImages.length;
 
   // Handle restricted actions
   const handleContactClick = (e: React.MouseEvent) => {
@@ -245,7 +246,7 @@ export default function ProfessionalDetailClient({ professional }: Props) {
                         <p style={{ fontSize: '0.875rem', color: '#9ca3af' }}>
                           {(t.tierMessages?.starterVisitorDescProfile || 'This professional is on the Starter plan. Showing {current} of {total} images.')
                             .replace('{current}', visibleProfileImages.length.toString())
-                            .replace('{total}', (professional.images?.length || 0).toString())}
+                            .replace('{total}', profileImages.length.toString())}
                         </p>
                       </>
                     )}

@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db/connection';
 import { ProfessionalModel } from '@/lib/db/models';
 import { verifyAuth } from '@/lib/auth/verify';
+import { mergeProfileImages } from '@/lib/utils/tier-access';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +46,10 @@ export async function GET(request: NextRequest) {
       ...professional.toObject(),
       verified: user?.emailVerified || false, // Use email verification status
       subscriptionTier, // Ensure we use the latest tier
+      gallery: mergeProfileImages(
+        professional.images,
+        (professional as any).gallery
+      ),
     };
 
     // Convert availability Map to plain object if it exists

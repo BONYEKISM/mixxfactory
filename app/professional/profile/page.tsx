@@ -15,7 +15,7 @@ import { faEdit, faEye, faCheckCircle, faExclamationTriangle, faSave, faTimes, f
 import ImageUpload from '@/components/ImageUpload';
 import GalleryUpload from '@/components/GalleryUpload';
 import Image from 'next/image';
-import { canUseGallery, getTierBadge, hasFeatureAccess } from '@/lib/utils/tier-access';
+import { canUseGallery, getTierBadge, hasFeatureAccess, mergeProfileImages } from '@/lib/utils/tier-access';
 
 interface ProfileData {
   _id: string;
@@ -73,7 +73,7 @@ export default function ProfilePage() {
         if (res.ok) {
           const data = await res.json();
           setProfile(data.data);
-          setGallery(data.data.gallery || []);
+          setGallery(mergeProfileImages(data.data.images, data.data.gallery));
           setSocialLinks(data.data.socialLinks || {});
         }
       } catch (error) {

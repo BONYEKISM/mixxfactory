@@ -85,6 +85,15 @@ export function canUseGallery(tier: SubscriptionTier): boolean {
   return TIER_FEATURES[tier]?.gallery ?? false;
 }
 
+export function mergeProfileImages(images: unknown, gallery: unknown): string[] {
+  const urls = [
+    ...(Array.isArray(images) ? images : []),
+    ...(Array.isArray(gallery) ? gallery : []),
+  ];
+
+  return [...new Set(urls.filter((url): url is string => typeof url === 'string' && url.length > 0))];
+}
+
 /**
  * Get maximum description length for a tier
  */
