@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faChevronLeft, faChevronRight, faSave, faLock } from '@fortawesome/free-solid-svg-icons';
+import { useLanguage } from '@/hooks/useLanguage';
 
 interface AvailabilityCalendarProps {
   availability?: Record<string, boolean>; // { '2026-01-15': true, ... }
@@ -22,6 +23,8 @@ export default function AvailabilityCalendar({
   readOnly = false,
   subscriptionTier = 'free',
 }: AvailabilityCalendarProps) {
+  const { language } = useLanguage();
+  const isFrench = language === 'fr';
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [localAvailability, setLocalAvailability] = useState<Record<string, boolean>>(availability);
   const [saving, setSaving] = useState(false);
@@ -91,12 +94,55 @@ export default function AvailabilityCalendar({
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
   };
 
-  const monthName = currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const monthName = currentMonth.toLocaleDateString(isFrench ? 'fr-FR' : 'en-US', { month: 'long', year: 'numeric' });
   const days = getDaysInMonth(currentMonth);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const weekDays = isFrench
+    ? ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+    : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const labels = isFrench
+    ? {
+        titleReadOnly: 'Calendrier des disponibilités',
+        titleManage: 'Gérer les disponibilités',
+        proOnly: 'Pro uniquement',
+        saving: 'Enregistrement...',
+        save: 'Enregistrer',
+        previousMonth: 'Mois précédent',
+        nextMonth: 'Mois suivant',
+        pastDate: 'Date passée',
+        upgradeTooltip: 'Passez à Pro pour gérer les disponibilités',
+        availableTooltip: 'Disponible - Cliquez pour marquer indisponible',
+        unavailableTooltip: 'Indisponible - Cliquez pour marquer disponible',
+        available: 'Disponible',
+        unavailable: 'Indisponible',
+        upgradeTitle: 'Passez à Pro pour gérer vos disponibilités',
+        upgradeDescription: 'Informez les clients de vos disponibilités grâce à un calendrier interactif. Augmentez vos réservations en affichant vos dates libres.',
+        upgradeButton: 'Passer à Pro',
+        tip: 'Conseil',
+        tipText: 'Cliquez sur les dates à venir pour modifier vos disponibilités.',
+      }
+    : {
+        titleReadOnly: 'Availability Calendar',
+        titleManage: 'Manage Availability',
+        proOnly: 'Pro Only',
+        saving: 'Saving...',
+        save: 'Save Changes',
+        previousMonth: 'Previous month',
+        nextMonth: 'Next month',
+        pastDate: 'Past date',
+        upgradeTooltip: 'Upgrade to Pro to manage availability',
+        availableTooltip: 'Available - Click to mark unavailable',
+        unavailableTooltip: 'Unavailable - Click to mark available',
+        available: 'Available',
+        unavailable: 'Unavailable',
+        upgradeTitle: 'Upgrade to Pro to Manage Availability',
+        upgradeDescription: "Let clients know when you're available with an interactive calendar. Boost bookings by showing your open dates.",
+        upgradeButton: 'Upgrade to Pro',
+        tip: 'Tip',
+        tipText: 'Click on future dates to toggle your availability.',
+      };
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm">
@@ -105,11 +151,11 @@ export default function AvailabilityCalendar({
         <div className="flex items-center gap-2">
           <FontAwesomeIcon icon={faCalendar} className="text-purple-600" />
           <h3 className="font-semibold text-gray-900 dark:text-white">
-            {readOnly ? 'Availability Calendar' : 'Manage Availability'}
+            {readOnly ? labels.titleReadOnly : labels.titleManage}
           </h3>
           {!isProUser && (
             <span className="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full font-medium">
-              Pro Only
+              {labels.proOnly}
             </span>
           )}
         </div>
@@ -121,7 +167,7 @@ export default function AvailabilityCalendar({
             className="px-3 py-1 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
           >
             <FontAwesomeIcon icon={faSave} />
-            {saving ? 'Saving...' : 'Save Changes'}
+            {saving ? labels.saving : labels.save}
           </button>
         )}
       </div>
@@ -131,7 +177,7 @@ export default function AvailabilityCalendar({
         <button
           onClick={previousMonth}
           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
-          aria-label="Previous month"
+          aria-label={labels.previousMonth}
         >
           <FontAwesomeIcon icon={faChevronLeft} className="text-gray-600 dark:text-gray-400" />
         </button>
@@ -143,7 +189,7 @@ export default function AvailabilityCalendar({
         <button
           onClick={nextMonth}
           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
-          aria-label="Next month"
+          aria-label={labels.nextMonth}
         >
           <FontAwesomeIcon icon={faChevronRight} className="text-gray-600 dark:text-gray-400" />
         </button>
@@ -191,12 +237,12 @@ export default function AvailabilityCalendar({
               `}
               title={
                 isPast
-                  ? 'Past date'
+                  ? labels.pastDate
                   : !canEdit
-                  ? 'Upgrade to Pro to manage availability'
+                  ? labels.upgradeTooltip
                   : isAvailable
-                  ? 'Available - Click to mark unavailable'
-                  : 'Unavailable - Click to mark available'
+                  ? labels.availableTooltip
+                  : labels.unavailableTooltip
               }
             >
               {date.getDate()}
@@ -209,11 +255,11 @@ export default function AvailabilityCalendar({
       <div className="flex items-center justify-center gap-4 mt-4 text-xs text-gray-600 dark:text-gray-400">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-green-100 dark:bg-green-900 rounded" />
-          <span>Available</span>
+          <span>{labels.available}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-gray-100 dark:bg-gray-700 rounded" />
-          <span>Unavailable</span>
+          <span>{labels.unavailable}</span>
         </div>
       </div>
 
@@ -224,17 +270,16 @@ export default function AvailabilityCalendar({
             <FontAwesomeIcon icon={faLock} className="text-amber-600 mt-1" />
             <div>
               <h4 className="font-semibold text-amber-900 dark:text-amber-100 mb-1">
-                Upgrade to Pro to Manage Availability
+                {labels.upgradeTitle}
               </h4>
               <p className="text-sm text-amber-800 dark:text-amber-200 mb-3">
-                Let clients know when you&apos;re available with an interactive calendar. 
-                Boost bookings by showing your open dates.
+                {labels.upgradeDescription}
               </p>
               <a
                 href="/checkout"
                 className="inline-block px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm font-medium transition-colors"
               >
-                Upgrade to Pro
+                {labels.upgradeButton}
               </a>
             </div>
           </div>
@@ -245,8 +290,7 @@ export default function AvailabilityCalendar({
       {canEdit && (
         <div className="mt-4 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
           <p className="text-sm text-purple-800 dark:text-purple-200">
-            💡 <strong>Tip:</strong> Click on future dates to toggle your availability. 
-            Green = available, Gray = unavailable. Your calendar is visible on your public profile.
+            💡 <strong>{labels.tip}:</strong> {labels.tipText}
           </p>
         </div>
       )}
