@@ -158,6 +158,7 @@ function EditProfessionalForm({
     name: professional.name || "",
     category: typeof professional.category === "object" ? professional.category._id : professional.category || "",
     description: professional.description || "",
+    descriptionFr: professional.descriptionFr || "",
     email: professional.email || "",
     phone: professional.phone || "",
     website: professional.website || "",
@@ -225,6 +226,17 @@ function EditProfessionalForm({
           onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
           required
           minLength={10}
+          maxLength={2000}
+        />
+      </div>
+
+      {/* French Description */}
+      <div className="mb-3">
+        <label className="block text-sm font-medium mb-1">Description (French)</label>
+        <textarea
+          className="w-full border rounded px-2 py-1"
+          value={form.descriptionFr || ""}
+          onChange={(e) => setForm((f) => ({ ...f, descriptionFr: e.target.value }))}
           maxLength={2000}
         />
       </div>

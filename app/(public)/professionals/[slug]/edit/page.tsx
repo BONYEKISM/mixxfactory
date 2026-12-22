@@ -13,6 +13,7 @@ import Link from 'next/link';
 interface FormData {
   name: string;
   description: string;
+  descriptionFr: string;
   email: string;
   phone: string;
   website: string;
@@ -35,6 +36,7 @@ interface FormData {
 const INITIAL_FORM = {
   name: '',
   description: '',
+  descriptionFr: '',
   email: '',
   phone: '',
   website: '',
@@ -143,6 +145,7 @@ export default function EditProfessionalPage() {
         setFormData({
           name: professional.name || '',
           description: professional.description || '',
+          descriptionFr: professional.descriptionFr || '',
           email: professional.email || '',
           phone: professional.phone || '',
           website: professional.website || '',
@@ -344,6 +347,7 @@ export default function EditProfessionalPage() {
         body: JSON.stringify({
           name: formData.name,
           description: formData.description,
+          descriptionFr: formData.descriptionFr,
           email: formData.email,
           phone: formData.phone,
           website: formData.website,
@@ -492,6 +496,28 @@ export default function EditProfessionalPage() {
                   value={formData.description}
                   onChange={handleInputChange}
                   required
+                  style={{
+                    width: '100%',
+                    padding: '0.625rem 1rem',
+                    border: '1px solid #d1d5db',
+                    borderRadius: '0.375rem',
+                    fontSize: '1rem',
+                    fontFamily: 'inherit',
+                    minHeight: '120px',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '500', marginBottom: '0.25rem' }}>
+                  Description (French)
+                </label>
+                <textarea
+                  name="descriptionFr"
+                  value={formData.descriptionFr}
+                  onChange={handleInputChange}
+                  placeholder="Décrivez vos services en français..."
                   style={{
                     width: '100%',
                     padding: '0.625rem 1rem',

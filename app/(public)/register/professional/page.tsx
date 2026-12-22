@@ -14,6 +14,7 @@ import { getCategoryNameTranslation } from '@/lib/utils/category-translation';
 interface FormData {
   name: string;
   description: string;
+  descriptionFr: string;
   email: string;
   phone: string;
   website: string;
@@ -36,6 +37,7 @@ interface FormData {
 const INITIAL_FORM = {
   name: '',
   description: '',
+  descriptionFr: '',
   email: '',
   phone: '',
   website: '',
@@ -289,6 +291,7 @@ export default function ProfessionalRegistrationPage() {
           name: formData.name,
           category: selectedCategoryId,
           description: formData.description,
+          descriptionFr: formData.descriptionFr,
           email: formData.email,
           phone: formData.phone,
           website: formData.website,
@@ -509,6 +512,29 @@ export default function ProfessionalRegistrationPage() {
                 <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.25rem', textAlign: 'right' }}>
                   {formData.description.length}/250 characters (Free tier limit. <a href="/checkout" style={{ color: '#2563eb', textDecoration: 'underline' }}>Upgrade</a> for unlimited.)
                 </div>
+              </div>
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '500', marginBottom: '0.25rem' }}>
+                  Description (French)
+                </label>
+                <textarea
+                  name="descriptionFr"
+                  value={formData.descriptionFr}
+                  onChange={handleInputChange}
+                  placeholder="Décrivez vos services en français..."
+                  maxLength={250}
+                  style={{
+                    width: '100%',
+                    padding: '0.625rem 1rem',
+                    border: '1px solid #d1d5db',
+                    borderRadius: '0.375rem',
+                    fontSize: '1rem',
+                    fontFamily: 'inherit',
+                    minHeight: '120px',
+                    boxSizing: 'border-box',
+                  }}
+                />
               </div>
             </fieldset>
 

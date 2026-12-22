@@ -28,6 +28,7 @@ export const createProfessionalSchema = z.object({
   slug: z.string().min(1).max(200).toLowerCase().optional(),
   category: z.string().min(1),
   description: z.string().min(10).max(2000),
+  descriptionFr: z.string().max(2000).optional().or(z.literal('')),
   email: z.string().email().optional().or(z.literal('')),
   phone: z.string().optional(),
   website: z.string().url().optional().or(z.literal('')),
