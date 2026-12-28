@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import { AppImage } from '@/components/AppImage';
 import { AuthModal } from '@/components/AuthModal';
 import { useAuth } from '@/hooks/useAuth';
+import { useTranslations } from '@/hooks/useTranslations';
 import { validateVideoUrl } from '@/utils/videoValidation';
 
 interface EventFormData {
@@ -58,40 +59,21 @@ interface EventFormData {
 const PRICING_TIERS = [
   {
     id: 'basic',
-    name: '🎫 Basic Event',
-    description: 'Standard event listing',
     price: 4.99,
-    duration: 'per event',
     imageLimit: 1,
     videoLimit: 0,
-    features: [
-      'Basic event listing',
-      'Search visibility',
-      'Up to 1 image',
-      'Event details & description',
-    ],
   },
   {
     id: 'premium',
-    name: '⭐ Premium Event',
-    description: 'Featured visibility',
     price: 9.99,
-    duration: 'per event',
     imageLimit: 5,
     videoLimit: 2,
-    features: [
-      'Everything in Basic',
-      'Featured badge',
-      'Priority in search results',
-      'Homepage carousel',
-      'Social media boost',
-      'Up to 5 images',
-      'Up to 2 videos',
-    ],
   },
-];
+] as const;
 
 export default function PromoteEventPage() {
+  const t = useTranslations();
+  const copy = t.promoteEventForm;
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [selectedTier, setSelectedTier] = useState<'basic' | 'premium'>('basic');
   const [formData, setFormData] = useState<EventFormData>({
@@ -156,17 +138,16 @@ export default function PromoteEventPage() {
     return data.url;
   };
 
-  // Event categories (hardcoded to match admin dashboard)
   const eventCategories = [
-    'Music',
-    'Sports',
-    'Theater',
-    'Comedy',
-    'Conferences',
-    'Festivals',
-    'Exhibitions',
-    'Workshops',
-    'Fundraising',
+    { value: 'Music', label: copy.categories.music },
+    { value: 'Sports', label: copy.categories.sports },
+    { value: 'Theater', label: copy.categories.theater },
+    { value: 'Comedy', label: copy.categories.comedy },
+    { value: 'Conferences', label: copy.categories.conferences },
+    { value: 'Festivals', label: copy.categories.festivals },
+    { value: 'Exhibitions', label: copy.categories.exhibitions },
+    { value: 'Workshops', label: copy.categories.workshops },
+    { value: 'Fundraising', label: copy.categories.fundraising },
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -197,31 +178,31 @@ export default function PromoteEventPage() {
     try {
       // Validate required fields
       if (!formData.title || !formData.category || !formData.startDate || !formData.description) {
-        setError('Please fill in title, category, start date, and description');
+        setError(copy.errors.requiredFields);
         setLoading(false);
         return;
       }
 
       if (!formData.location.venue) {
-        setError('Please fill in the venue name');
+        setError(copy.errors.venue);
         setLoading(false);
         return;
       }
 
       if (!formData.capacity || formData.capacity <= 0) {
-        setError('Please enter a valid capacity');
+        setError(copy.errors.capacity);
         setLoading(false);
         return;
       }
 
       if (!formData.organizer.name) {
-        setError('Please enter organizer name');
+        setError(copy.errors.organizer);
         setLoading(false);
         return;
       }
 
       if (!formData.posterImage) {
-        setError('Please upload a poster image');
+        setError(copy.errors.poster);
         setLoading(false);
         return;
       }
@@ -254,7 +235,7 @@ export default function PromoteEventPage() {
       console.log('API response:', data);
 
       if (data.success) {
-        setSuccess('Event submitted successfully!');
+        setSuccess(copy.submitted);
         setFormData({
           title: '',
           category: '',
@@ -278,11 +259,11 @@ export default function PromoteEventPage() {
         // Redirect after 2 seconds
         setTimeout(() => window.location.href = '/events', 2000);
       } else {
-        setError(data.error || data.message || 'Failed to submit event');
+        setError(data.error || data.message || copy.failedSubmit);
       }
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : 'An error occurred';
-      setError(`Error: ${errorMsg}`);
+      setError(`${copy.errorPrefix}: ${errorMsg}`);
       console.error('Submission error:', err);
     } finally {
       setLoading(false);
@@ -303,10 +284,10 @@ export default function PromoteEventPage() {
         }}>
           <div style={{ maxWidth: '600px', margin: '0 auto' }}>
             <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
-              Promote Your Event
+              {copy.loginTitle}
             </h1>
             <p style={{ fontSize: '1.125rem', marginBottom: '2rem', color: '#f0f9ff' }}>
-              Create a free account or login to promote your event on MixxFactory
+              {copy.loginDescription}
             </p>
             <button
               onClick={() => setIsAuthModalOpen(true)}
@@ -328,7 +309,7 @@ export default function PromoteEventPage() {
                 e.currentTarget.style.transform = 'scale(1)';
               }}
             >
-              Register or Login
+              {copy.loginButton}
             </button>
           </div>
         </section>
@@ -355,10 +336,10 @@ export default function PromoteEventPage() {
       }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-            Promote Your Event
+            {copy.title}
           </h1>
           <p style={{ fontSize: '1.125rem', color: '#f0f9ff', marginBottom: '2rem' }}>
-            Get your event in front of thousands of attendees
+            {copy.subtitle}
           </p>
         </div>
       </section>
@@ -367,7 +348,7 @@ export default function PromoteEventPage() {
       <section style={{ padding: '4rem 1rem', backgroundColor: '#f9fafb' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '3rem', textAlign: 'center', color: '#1f2937' }}>
-            Choose Your Plan
+            {copy.choosePlan}
           </h2>
           <div style={{
             display: 'grid',
@@ -404,17 +385,17 @@ export default function PromoteEventPage() {
                 }}
               >
                 <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-                  {tier.name}
+                  {copy.tiers[tier.id].name}
                 </h3>
                 <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem', opacity: 0.8 }}>
-                  {tier.description}
+                  {copy.tiers[tier.id].description}
                 </p>
                 <div style={{ marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: 'bold' }}>
                   €{tier.price}
-                  {tier.duration && <span style={{ fontSize: '0.875rem', opacity: 0.8 }}> {tier.duration}</span>}
+                  <span style={{ fontSize: '0.875rem', opacity: 0.8 }}> {copy.tiers[tier.id].duration}</span>
                 </div>
                 <ul style={{ listStyle: 'none', padding: 0, marginTop: 'auto', gap: '0.75rem', display: 'flex', flexDirection: 'column' }}>
-                  {tier.features.map((feature, idx) => (
+                  {copy.tiers[tier.id].features.map((feature, idx) => (
                     <li key={idx} style={{ fontSize: '0.9rem', paddingLeft: '1.5rem', position: 'relative' }}>
                       <span style={{ position: 'absolute', left: 0 }}>✓</span>
                       {feature}
@@ -431,7 +412,7 @@ export default function PromoteEventPage() {
       <section style={{ padding: '4rem 1rem', backgroundColor: 'white' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '2rem', color: '#1f2937' }}>
-            Event Details
+            {copy.eventDetails}
           </h2>
 
           {error && (
@@ -462,14 +443,14 @@ export default function PromoteEventPage() {
             {/* Title */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Event Title *
+                {copy.eventTitle} *
               </label>
               <input
                 type="text"
                 name="title"
                 value={formData.title}
                 onChange={handleInputChange}
-                placeholder="Enter event title"
+                placeholder={copy.eventTitle}
                 required
                 style={{
                   width: '100%',
@@ -485,7 +466,7 @@ export default function PromoteEventPage() {
             {/* Category */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Category *
+                {copy.category} *
               </label>
               <select
                 name="category"
@@ -501,10 +482,10 @@ export default function PromoteEventPage() {
                   boxSizing: 'border-box',
                 }}
               >
-                <option value="">Select a category</option>
-                {eventCategories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
+                <option value="">{copy.selectCategory}</option>
+                {eventCategories.map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
                   </option>
                 ))}
               </select>
@@ -514,7 +495,7 @@ export default function PromoteEventPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Start Date *
+                  {copy.startDate} *
                 </label>
                 <input
                   type="date"
@@ -534,7 +515,7 @@ export default function PromoteEventPage() {
               </div>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Start Time
+                  {copy.startTime}
                 </label>
                 <input
                   type="time"
@@ -557,7 +538,7 @@ export default function PromoteEventPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  End Date
+                  {copy.endDate}
                 </label>
                 <input
                   type="date"
@@ -576,7 +557,7 @@ export default function PromoteEventPage() {
               </div>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  End Time
+                  {copy.endTime}
                 </label>
                 <input
                   type="time"
@@ -598,14 +579,14 @@ export default function PromoteEventPage() {
             {/* Location */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Venue Name *
+                {copy.venueName} *
               </label>
               <input
                 type="text"
                 name="location.venue"
                 value={formData.location.venue}
                 onChange={handleInputChange}
-                placeholder="Event venue or location"
+                placeholder={copy.venueName}
                 required
                 style={{
                   width: '100%',
@@ -622,14 +603,14 @@ export default function PromoteEventPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  City *
+                  {copy.city} *
                 </label>
                 <input
                   type="text"
                   name="location.city"
                   value={formData.location.city}
                   onChange={handleInputChange}
-                  placeholder="City"
+                  placeholder={copy.city}
                   required
                   style={{
                     width: '100%',
@@ -643,14 +624,14 @@ export default function PromoteEventPage() {
               </div>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Region
+                  {copy.region}
                 </label>
                 <input
                   type="text"
                   name="location.region"
                   value={formData.location.region}
                   onChange={handleInputChange}
-                  placeholder="Region/State"
+                  placeholder={copy.region}
                   style={{
                     width: '100%',
                     padding: '0.75rem',
@@ -663,14 +644,14 @@ export default function PromoteEventPage() {
               </div>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Country
+                  {copy.country}
                 </label>
                 <input
                   type="text"
                   name="location.country"
                   value={formData.location.country}
                   onChange={handleInputChange}
-                  placeholder="Country"
+                  placeholder={copy.country}
                   style={{
                     width: '100%',
                     padding: '0.75rem',
@@ -686,14 +667,14 @@ export default function PromoteEventPage() {
             {/* Address */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Full Address
+                {copy.fullAddress}
               </label>
               <input
                 type="text"
                 name="location.address"
                 value={formData.location.address}
                 onChange={handleInputChange}
-                placeholder="Street address"
+                placeholder={copy.fullAddress}
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -708,9 +689,9 @@ export default function PromoteEventPage() {
             {/* Image Gallery */}
             <div style={{ padding: '1.5rem', backgroundColor: '#f3f4f6', borderRadius: '0.375rem', marginTop: '1.5rem', marginBottom: '1.5rem', borderLeft: '4px solid #10b981' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#1f2937' }}>Event Gallery</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#1f2937' }}>{copy.gallery}</h3>
                 <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>
-                  {formData.images.length} / {PRICING_TIERS.find(t => t.id === selectedTier)?.imageLimit || 1} images
+                  {formData.images.length} / {PRICING_TIERS.find(t => t.id === selectedTier)?.imageLimit || 1} {copy.imageCount}
                 </span>
               </div>
 
@@ -718,7 +699,7 @@ export default function PromoteEventPage() {
               {formData.images.length < (PRICING_TIERS.find(t => t.id === selectedTier)?.imageLimit || 1) && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                    Add Image
+                    {copy.addImage}
                   </label>
                   <input
                     type="file"
@@ -740,7 +721,7 @@ export default function PromoteEventPage() {
                             posterImage: prev.posterImage || cloudinaryUrl, // Set as poster if first image
                           }));
                         } catch (error) {
-                          setError('Failed to upload image. Please try again.');
+                          setError(copy.errors.imageUpload);
                           console.error('Image upload error:', error);
                         } finally {
                           setUploadingImage(false);
@@ -759,7 +740,7 @@ export default function PromoteEventPage() {
                   />
                   {uploadingImage && (
                     <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: '#10b981' }}>
-                      Uploading image...
+                      {copy.uploadingImage}
                     </p>
                   )}
                 </div>
@@ -782,7 +763,7 @@ export default function PromoteEventPage() {
                     }}>
                       <AppImage
                         src={image.url}
-                        alt={`Gallery ${index + 1}`}
+                        alt={`${copy.gallery} ${index + 1}`}
                         fill
                         sizes="200px"
                         className="w-full h-full object-cover"
@@ -812,7 +793,7 @@ export default function PromoteEventPage() {
                             fontSize: '1rem',
                             padding: 0,
                           }}
-                          title="Remove image"
+                          title={copy.removeImage}
                         >
                           ✕
                         </button>
@@ -829,7 +810,7 @@ export default function PromoteEventPage() {
                           fontSize: '0.75rem',
                           fontWeight: '600',
                         }}>
-                          Featured
+                          {copy.featured}
                         </div>
                       )}
                     </div>
@@ -846,7 +827,7 @@ export default function PromoteEventPage() {
                   borderRadius: '0.375rem',
                   border: '1px dashed #d1d5db',
                 }}>
-                  <p>No images added yet. Add images to showcase your event.</p>
+                  <p>{copy.noImages}</p>
                 </div>
               )}
             </div>
@@ -858,9 +839,9 @@ export default function PromoteEventPage() {
               borderTop: '1px solid #e5e7eb',
             }}>
               <div style={{ marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#1f2937' }}>Event Videos</h3>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: '#1f2937' }}>{copy.videos}</h3>
                 <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>
-                  {formData.media.length} / {PRICING_TIERS.find(t => t.id === selectedTier)?.videoLimit || 0} videos
+                  {formData.media.length} / {PRICING_TIERS.find(t => t.id === selectedTier)?.videoLimit || 0} {copy.videoCount}
                 </span>
               </div>
 
@@ -868,13 +849,13 @@ export default function PromoteEventPage() {
               {formData.media.length < (PRICING_TIERS.find(t => t.id === selectedTier)?.videoLimit || 0) && (
                 <div style={{ marginBottom: '1.5rem' }}>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                    Add Video (YouTube, Facebook, or Vimeo)
+                    {copy.addVideo}
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0.5rem' }}>
                     <input
                       type="url"
                       id="videoUrl"
-                      placeholder="Paste YouTube, Facebook, or Vimeo link..."
+                      placeholder={copy.videoUrlPlaceholder}
                       style={{
                         width: '100%',
                         padding: '0.75rem',
@@ -898,7 +879,7 @@ export default function PromoteEventPage() {
                             }));
                             videoInput.value = '';
                           } else {
-                            alert('Invalid video URL. Please use YouTube, Facebook, or Vimeo links.');
+                            alert(copy.invalidVideoUrl);
                           }
                         }
                       }}
@@ -914,7 +895,7 @@ export default function PromoteEventPage() {
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      Add Video
+                      {copy.addVideoButton}
                     </button>
                   </div>
                 </div>
@@ -965,7 +946,7 @@ export default function PromoteEventPage() {
                             fontSize: '1rem',
                             padding: 0,
                           }}
-                          title="Remove video"
+                          title={copy.removeVideo}
                         >
                           ✕
                         </button>
@@ -998,7 +979,7 @@ export default function PromoteEventPage() {
                   borderRadius: '0.375rem',
                   border: '1px dashed #d1d5db',
                 }}>
-                  <p>No videos added yet. Add videos to showcase your event.</p>
+                  <p>{copy.noVideos}</p>
                 </div>
               )}
             </div>
@@ -1007,7 +988,7 @@ export default function PromoteEventPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Poster Image (Legacy)
+                  {copy.posterImage}
                 </label>
                 <input
                   type="file"
@@ -1020,7 +1001,7 @@ export default function PromoteEventPage() {
                         const cloudinaryUrl = await uploadImageToCloudinary(file);
                         setFormData(prev => ({ ...prev, posterImage: cloudinaryUrl }));
                       } catch (error) {
-                        setError('Failed to upload poster image. Please try again.');
+                        setError(copy.errors.posterUpload);
                         console.error('Poster image upload error:', error);
                       } finally {
                         setUploadingImage(false);
@@ -1040,7 +1021,7 @@ export default function PromoteEventPage() {
                 {formData.posterImage && (
                   <AppImage
                     src={formData.posterImage}
-                    alt="Poster Preview"
+                    alt={copy.posterImage}
                     width={150}
                     height={200}
                     style={{
@@ -1056,7 +1037,7 @@ export default function PromoteEventPage() {
               </div>
               <div>
                 <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                  Banner Image (Legacy)
+                  {copy.bannerImage}
                 </label>
                 <input
                   type="file"
@@ -1069,7 +1050,7 @@ export default function PromoteEventPage() {
                         const cloudinaryUrl = await uploadImageToCloudinary(file);
                         setFormData(prev => ({ ...prev, bannerImage: cloudinaryUrl }));
                       } catch (error) {
-                        setError('Failed to upload banner image. Please try again.');
+                        setError(copy.errors.bannerUpload);
                         console.error('Banner image upload error:', error);
                       } finally {
                         setUploadingImage(false);
@@ -1089,7 +1070,7 @@ export default function PromoteEventPage() {
                 {formData.bannerImage && (
                   <AppImage
                     src={formData.bannerImage}
-                    alt="Banner Preview"
+                    alt={copy.bannerImage}
                     width={600}
                     height={100}
                     style={{
@@ -1108,14 +1089,14 @@ export default function PromoteEventPage() {
             {/* Ticketing Section */}
             <div style={{ marginTop: '2rem' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: '600', marginBottom: '1rem', color: '#1f2937' }}>
-                Ticketing (Optional)
+                {copy.ticketing}
               </h2>
 
               {formData.ticketing.map((ticket, index) => (
                 <div key={index} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr auto', gap: '1rem', marginBottom: '1rem', alignItems: 'flex-end' }}>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#374151', fontSize: '0.875rem' }}>
-                      Ticket Label
+                      {copy.ticketLabel}
                     </label>
                     <input
                       type="text"
@@ -1125,7 +1106,7 @@ export default function PromoteEventPage() {
                         newTicketing[index].label = e.target.value;
                         setFormData(prev => ({ ...prev, ticketing: newTicketing }));
                       }}
-                      placeholder="e.g., Presale, VIP, At the Gate"
+                      placeholder={`${copy.ticketPresets.presale}, ${copy.ticketPresets.vip}, ${copy.ticketPresets.atTheGate}`}
                       style={{
                         width: '100%',
                         padding: '0.75rem',
@@ -1137,7 +1118,7 @@ export default function PromoteEventPage() {
                   </div>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#374151', fontSize: '0.875rem' }}>
-                      Price
+                      {copy.price}
                     </label>
                     <input
                       type="number"
@@ -1161,7 +1142,7 @@ export default function PromoteEventPage() {
                   </div>
                   <div>
                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#374151', fontSize: '0.875rem' }}>
-                      Currency
+                      {copy.currency}
                     </label>
                     <select
                       value={ticket.currency}
@@ -1200,7 +1181,7 @@ export default function PromoteEventPage() {
                           fontSize: '1rem',
                           lineHeight: 1,
                         }}
-                        title="Remove this ticket type"
+                        title={copy.removeTicket}
                       >
                         ×
                       </button>
@@ -1211,7 +1192,7 @@ export default function PromoteEventPage() {
 
               {/* Quick-add presets */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                {['Presale', 'General', 'At the Gate', 'VIP', 'Table'].map((preset) => (
+                {Object.values(copy.ticketPresets).map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -1252,21 +1233,21 @@ export default function PromoteEventPage() {
                   fontSize: '0.875rem',
                 }}
               >
-                + Add Ticket Type
+                + {copy.addTicketType}
               </button>
             </div>
 
             {/* Ticket URL */}
             <div style={{ marginTop: '1.5rem' }}>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Where Can Attendees Buy Tickets? (Optional)
+                {copy.ticketPurchaseLink}
               </label>
               <input
                 type="url"
                 name="ticketUrl"
                 value={formData.ticketUrl}
                 onChange={handleInputChange}
-                placeholder="e.g., https://eventbrite.com/your-event or https://yourwebsite.com/buy-tickets"
+                placeholder={copy.ticketPurchaseLinkPlaceholder}
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -1277,24 +1258,24 @@ export default function PromoteEventPage() {
                 }}
               />
               <p style={{ fontSize: '0.875rem', color: '#6b7280', marginTop: '0.5rem' }}>
-                Add a link to your ticketing platform (Eventbrite, Ticketmaster, etc.) or your own website where people can purchase tickets. Leave blank if tickets are not sold online.
+                {copy.ticketPurchaseLinkHelp}
               </p>
             </div>
 
             {/* Organizer Info */}
             <div style={{ padding: '1.5rem', backgroundColor: '#f9fafb', borderRadius: '0.375rem', marginTop: '1.5rem', marginBottom: '1.5rem', borderLeft: '4px solid #2563eb' }}>
-              <h3 style={{ fontSize: '1.125rem', fontWeight: '600', marginBottom: '1rem', color: '#1f2937' }}>Organizer Information</h3>
+              <h3 style={{ fontSize: '1.125rem', fontWeight: '600', marginBottom: '1rem', color: '#1f2937' }}>{copy.organizerInformation}</h3>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151', fontSize: '0.875rem' }}>
-                    Organizer Name
+                    {copy.organizerName}
                   </label>
                   <input
                     type="text"
                     name="organizer.name"
                     value={formData.organizer.name}
                     onChange={handleInputChange}
-                    placeholder="Organization name"
+                    placeholder={copy.organizerNamePlaceholder}
                     style={{
                       width: '100%',
                       padding: '0.75rem',
@@ -1307,7 +1288,7 @@ export default function PromoteEventPage() {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151', fontSize: '0.875rem' }}>
-                    Email
+                    {copy.email}
                   </label>
                   <input
                     type="email"
@@ -1327,7 +1308,7 @@ export default function PromoteEventPage() {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151', fontSize: '0.875rem' }}>
-                    Phone
+                    {copy.phone}
                   </label>
                   <input
                     type="tel"
@@ -1347,7 +1328,7 @@ export default function PromoteEventPage() {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151', fontSize: '0.875rem' }}>
-                    Website
+                    {copy.website}
                   </label>
                   <input
                     type="url"
@@ -1371,13 +1352,13 @@ export default function PromoteEventPage() {
             {/* Description */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Description *
+                {copy.description} *
               </label>
               <textarea
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
-                placeholder="Describe your event"
+                placeholder={copy.descriptionPlaceholder}
                 rows={6}
                 required
                 style={{
@@ -1395,14 +1376,14 @@ export default function PromoteEventPage() {
             {/* Capacity */}
             <div>
               <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>
-                Expected Attendees/Capacity *
+                {copy.capacity} *
               </label>
               <input
                 type="number"
                 name="capacity"
                 value={formData.capacity}
                 onChange={handleInputChange}
-                placeholder="Number of attendees"
+                placeholder={copy.capacityPlaceholder}
                 min="1"
                 required
                 style={{
@@ -1424,10 +1405,10 @@ export default function PromoteEventPage() {
               marginTop: '1rem',
             }}>
               <p style={{ color: '#374151', marginBottom: '0.5rem' }}>
-                <strong>Selected Plan:</strong> {PRICING_TIERS.find(t => t.id === selectedTier)?.name}
+                <strong>{copy.selectedPlan}:</strong> {copy.tiers[selectedTier].name}
               </p>
               <p style={{ color: '#6b7280', fontSize: '0.875rem' }}>
-                €{PRICING_TIERS.find(t => t.id === selectedTier)?.price} {PRICING_TIERS.find(t => t.id === selectedTier)?.duration}
+                €{PRICING_TIERS.find(t => t.id === selectedTier)?.price} {copy.tiers[selectedTier].duration}
               </p>
             </div>
 
@@ -1453,7 +1434,7 @@ export default function PromoteEventPage() {
                 if (!loading) e.currentTarget.style.background = 'linear-gradient(135deg, #1e40af 0%, #0f172a 100%)';
               }}
             >
-              {loading ? 'Submitting...' : 'Promote Event'}
+              {loading ? copy.submitting : copy.submit}
             </button>
           </form>
         </div>

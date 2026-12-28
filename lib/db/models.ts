@@ -1221,7 +1221,7 @@ const eventSchema = new Schema<IEventDocument>(
 // Indexes for efficient queries
 eventSchema.index({ published: 1, startDate: 1 });
 eventSchema.index({ category: 1, startDate: 1 });
-eventSchema.index({ published: 1, featured: -1, startDate: -1 });
+eventSchema.index({ published: 1, featured: -1, startDate: 1 });
 eventSchema.index({ userId: 1, createdAt: -1 });
 eventSchema.index({ userId: 1, promotionTier: 1 });
 

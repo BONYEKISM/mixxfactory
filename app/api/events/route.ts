@@ -14,15 +14,8 @@ export async function GET(req: NextRequest) {
   try {
     await connectDB();
 
-    // Delete past events: endDate < today, or (no endDate and startDate < today)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    await EventModel.deleteMany({
-      $or: [
-        { endDate: { $lt: today } },
-        { $and: [ { $or: [ { endDate: { $exists: false } }, { endDate: null } ] }, { startDate: { $lt: today } } ] }
-      ]
-    });
 
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category');
@@ -45,14 +38,15 @@ export async function GET(req: NextRequest) {
     // Only show upcoming events by default (after today)
     query.startDate = { $gte: today };
 
-    // Fetch events sorted by start date
-    const events = await EventModel.find(query)
-      .sort({ featured: -1, startDate: 1 })
-      .skip(skip)
-      .limit(limit)
-      .lean();
-
-    const total = await EventModel.countDocuments(query);
+    const [events, total] = await Promise.all([
+      EventModel.find(query)
+        .select('title slug description location posterImage startDate endDate startTime endTime category ticketing ticketUrl capacity attendees featured highlights priority')
+        .sort({ featured: -1, startDate: 1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      EventModel.countDocuments(query),
+    ]);
 
     return NextResponse.json(
       {

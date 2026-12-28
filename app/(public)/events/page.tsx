@@ -223,7 +223,7 @@ export default function EventsPage() {
           {/* Events Grid */}
           {loading ? (
             <div style={{ textAlign: 'center', padding: '3rem' }}>
-              <p style={{ color: '#6b7280', fontSize: '1.125rem' }}>{t.events.noEvents}</p>
+              <p style={{ color: '#6b7280', fontSize: '1.125rem' }}>{t.common.loading}</p>
             </div>
           ) : events.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '3rem' }}>
