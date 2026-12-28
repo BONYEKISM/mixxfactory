@@ -102,7 +102,7 @@ export default function PricingPage() {
             </span>
           </div>
           <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">{t.pricing.pro}</h2>
-          <div className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">€19.99<span className="text-lg font-normal text-gray-600 dark:text-gray-400">{t.pricing.perMonth}</span></div>
+          <div className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">€9.99<span className="text-lg font-normal text-gray-600 dark:text-gray-400">{t.pricing.perMonth}</span></div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-6">{t.pricing.billedMonthly}</p>
           <ul className="text-gray-600 dark:text-gray-400 mb-6 text-sm space-y-3 w-full">
             <li className="flex items-start">
@@ -167,7 +167,7 @@ export default function PricingPage() {
           {/* Premium/Featured Event */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col items-center border-2 border-yellow-500">
             <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">{t.pricing.premiumEvent}</h3>
-            <div className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">€19.99<span className="text-base font-normal text-gray-600 dark:text-gray-400">{t.pricing.perEvent}</span></div>
+            <div className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">€9.99<span className="text-base font-normal text-gray-600 dark:text-gray-400">{t.pricing.perEvent}</span></div>
             <ul className="text-gray-600 dark:text-gray-400 mb-6 text-sm space-y-2">
               <li className="flex items-start">
                 <span className="text-green-500 mr-2">✓</span>

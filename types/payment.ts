@@ -96,9 +96,9 @@ export const SUBSCRIPTION_PRICING: SubscriptionPricing[] = [
     id: 'pro',
     tier: 'pro',
     name: 'Pro',
-    price: 19.99,
-    monthlyPrice: 19.99,
-    yearlyPrice: 199.99,
+    price: 9.99,
+    monthlyPrice: 9.99,
+    yearlyPrice: 99.99,
     features: ['Everything in Starter', 'Unlimited gallery images', 'Featured badge', 'Analytics dashboard', 'Calendar management', 'Priority directory placement', 'Priority support'],
   },
 ];

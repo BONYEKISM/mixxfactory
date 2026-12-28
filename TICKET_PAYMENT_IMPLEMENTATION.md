@@ -92,12 +92,12 @@ Comprehensive documentation covering:
   - Ticket sales commission: 5% per transaction
   - Promoter receives: 95% of ticket sales
 
-- **Premium/Featured Events (€4.99 or €19.99)**: 3% platform fee
-  - Event promotion cost: €4.99 (Featured) or €19.99 (Boost)
+- **Premium/Featured Events (€4.99 or €9.99)**: 3% platform fee
+  - Event promotion cost: €4.99 (Basic) or €9.99 (Premium)
   - Ticket sales commission: 3% per transaction
   - Promoter receives: 97% of ticket sales
 
-**Important**: Promotion fees and ticketing fees are completely separate. The €4.99/€19.99 promotion fees cover listing visibility, while the 3-5% commission applies only to ticket sales revenue.
+**Important**: Promotion fees and ticketing fees are completely separate. The €4.99/€9.99 promotion fees cover listing visibility, while the 3-5% commission applies only to ticket sales revenue.
 
 ## Technical Implementation
 

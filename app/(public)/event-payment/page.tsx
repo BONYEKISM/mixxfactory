@@ -21,7 +21,7 @@ const EVENT_PRICING = {
   premium: {
     id: 'premium',
     name: '⭐ Premium Event',
-    price: 19.99,
+    price: 9.99,
     duration: 'per event',
     description: 'Featured visibility with priority placement',
   },

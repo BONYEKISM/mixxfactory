@@ -15,7 +15,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 const EVENT_PRICES = {
   basic: 4.99,
-  premium: 19.99,
+  premium: 9.99,
 };
 
 export async function POST(req: NextRequest) {

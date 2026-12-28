@@ -75,7 +75,7 @@ const PRICING_TIERS = [
     id: 'premium',
     name: '⭐ Premium Event',
     description: 'Featured visibility',
-    price: 19.99,
+    price: 9.99,
     duration: 'per event',
     imageLimit: 5,
     videoLimit: 2,

@@ -247,7 +247,7 @@ export default function PremiumListingPage() {
             </div>
             
             <div className="text-5xl font-bold text-gray-900 dark:text-white mb-2">
-              €19.99
+              €9.99
               <span className="text-lg font-normal text-gray-600 dark:text-gray-400">/month</span>
             </div>
             

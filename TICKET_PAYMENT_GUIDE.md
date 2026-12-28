@@ -6,7 +6,7 @@ Complete Stripe Connect integration for event ticketing with automatic revenue s
 ## Revenue Model
 - **Basic Events**: 5% platform fee (95% to promoter)
 - **Premium/Featured Events**: 3% platform fee (97% to promoter)
-- Event promotion fees (€4.99 basic, €19.99 premium) are separate from ticketing fees
+- Event promotion fees (€4.99 basic, €9.99 premium) are separate from ticketing fees
 
 ## Architecture
 
