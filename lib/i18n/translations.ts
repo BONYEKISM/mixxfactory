@@ -118,7 +118,7 @@ export const translations = {
     },
     promoteEventForm: {
       loginTitle: 'Promote Your Event',
-      loginDescription: 'Create a free account or log in to promote your event on MixxFactory.',
+      loginDescription: 'Create a free account or log in to promote your event on Afrobizz.',
       loginButton: 'Register or Log In',
       title: 'Promote Your Event',
       subtitle: 'Get your event in front of thousands of attendees',
